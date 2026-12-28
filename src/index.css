@@ -319,3 +319,39 @@ svg {
     scroll-behavior: auto;
   }
 }
+
+/* GitHub activity — wide panel, independent of the surrounding narrow editorial column. */
+.github-activity-wide {
+  width: min(1120px, calc(100vw - 40px));
+  margin-inline: calc((100% - min(1120px, calc(100vw - 40px))) / 2);
+}
+.github-activity-stats > div:nth-child(odd) { border-right-width: 1px; }
+.github-activity-stats > div:nth-child(-n+2) { border-bottom-width: 1px; }
+@media (min-width: 640px) {
+  .github-activity-stats > div:nth-child(n) { border-bottom-width: 0; border-right-width: 1px; padding-inline: 20px; }
+  .github-activity-stats > div:last-child { border-right-width: 0; }
+}
+.github-activity-calendar {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  max-width: none;
+  height: auto;
+}
+.github-activity-axis { fill: var(--c-fg-muted); font-size: 12px; }
+.github-activity-day {
+  --activity-color: #ebedf0;
+  display: block;
+  border-radius: 2px;
+  background: var(--activity-color);
+  fill: var(--activity-color);
+}
+.github-activity-day.level-1 { --activity-color: #9be9a8; }
+.github-activity-day.level-2 { --activity-color: #40c463; }
+.github-activity-day.level-3 { --activity-color: #30a14e; }
+.github-activity-day.level-4 { --activity-color: #216e39; }
+[data-theme="dark"] .github-activity-day { --activity-color: #292927; }
+[data-theme="dark"] .github-activity-day.level-1 { --activity-color: #265e3b; }
+[data-theme="dark"] .github-activity-day.level-2 { --activity-color: #318d4b; }
+[data-theme="dark"] .github-activity-day.level-3 { --activity-color: #42b65e; }
+[data-theme="dark"] .github-activity-day.level-4 { --activity-color: #8be99a; }

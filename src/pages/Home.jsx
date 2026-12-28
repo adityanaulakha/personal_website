@@ -11,6 +11,7 @@ import TechTile from '../components/TechTile';
 import SpotlightCard from '../components/SpotlightCard';
 import TextReveal from '../components/TextReveal';
 import CopyEmail from '../components/CopyEmail';
+import GitHubActivity from '../components/GitHubActivity';
 import { profile } from '../data/profile';
 import { experience } from '../data/experience';
 import { projects } from '../data/projects';
@@ -207,11 +208,10 @@ export default function Home() {
               href={profile.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-start justify-between gap-4 p-5"
+              className="group flex h-full items-center justify-between gap-4 p-5"
             >
               <div>
                 <p className="text-sm font-semibold leading-5 text-fg">Resume</p>
-                <p className="mt-1 text-sm text-fg-muted">One page, kept current.</p>
               </div>
               <HiOutlineArrowUpRight
                 className="mt-1 h-4 w-4 shrink-0 text-fg-subtle transition-[transform,color] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
@@ -223,7 +223,7 @@ export default function Home() {
             <SpotlightCard
               as="a"
               href={`mailto:${profile.email}`}
-              className="group flex items-start justify-between gap-4 p-5"
+              className="group flex h-full items-start justify-between gap-4 p-5"
             >
               <div>
                 <p className="text-sm font-semibold leading-5 text-fg">Say hello</p>
@@ -236,6 +236,10 @@ export default function Home() {
             </SpotlightCard>
           </Block>
         </div>
+      </Section>
+      {/* Public GitHub activity */}
+      <Section index="05" title="GitHub activity" className="github-activity-wide">
+        <Block><GitHubActivity /></Block>
       </Section>
     </Page>
   );
