@@ -27,7 +27,7 @@ export const projects = [
     metricLabel: '',
     summary: 'Real-time hackathon leaderboard and judge portal.',
     image: leadxShot,
-    live: 'https://lead-x-three.vercel.app',
+    live: 'https://leadx.iadityanaulakha.tech',
     description: 'Real-time hackathon leaderboard and judge portal.',
     tech: ['React', 'Firebase Firestore', 'Tailwind CSS'],
     bullets: [

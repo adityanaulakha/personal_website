@@ -319,3 +319,35 @@ svg {
     scroll-behavior: auto;
   }
 }
+
+/* GitHub activity — theme-aware, compact calendar within the portfolio column. */
+.github-activity-stats > div:nth-child(odd) { border-right-width: 1px; }
+.github-activity-stats > div:nth-child(-n+2) { border-bottom-width: 1px; }
+@media (min-width: 640px) {
+  .github-activity-stats > div:nth-child(n) { border-bottom-width: 0; border-right-width: 1px; }
+  .github-activity-stats > div:last-child { border-right-width: 0; }
+}
+.github-activity-calendar {
+  display: grid;
+  grid-template-columns: 24px repeat(var(--weeks), minmax(0, 1fr));
+  gap: 3px;
+  min-width: 570px;
+}
+.github-activity-week, .github-activity-labels {
+  display: grid;
+  grid-template-rows: 14px repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  align-items: center;
+}
+.github-activity-month { white-space: nowrap; position: relative; z-index: 1; line-height: 14px; }
+.github-activity-labels { line-height: 1; }
+.github-activity-day { display: block; border-radius: 2px; aspect-ratio: 1; background: #ebedf0; }
+.github-activity-day.level-1 { background: #9be9a8; }
+.github-activity-day.level-2 { background: #40c463; }
+.github-activity-day.level-3 { background: #30a14e; }
+.github-activity-day.level-4 { background: #216e39; }
+[data-theme="dark"] .github-activity-day { background: #292927; }
+[data-theme="dark"] .github-activity-day.level-1 { background: #0e4429; }
+[data-theme="dark"] .github-activity-day.level-2 { background: #006d32; }
+[data-theme="dark"] .github-activity-day.level-3 { background: #26a641; }
+[data-theme="dark"] .github-activity-day.level-4 { background: #39d353; }
