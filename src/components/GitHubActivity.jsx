@@ -51,6 +51,10 @@ export default function GitHubActivity() {
     return !prevDay || month !== monthFormat.format(asDate(prevDay.date)) ? month : '';
   });
 
+  const grid = { left: 36, top: 24, step: 18, cell: 14 };
+  const viewWidth = grid.left + weeks.length * grid.step - 4;
+  const viewHeight = grid.top + 7 * grid.step - 4;
+
   return (
     <div className="hairline overflow-hidden rounded-xl border bg-bg-elevated">
       <div className="hairline flex items-center justify-between gap-3 border-b px-4 py-3 text-sm sm:px-5">
@@ -69,17 +73,37 @@ export default function GitHubActivity() {
       </dl>
       <div className="hairline border-t px-3 py-4 sm:px-4">
         <div className="github-activity-scroll overflow-x-auto pb-2" tabIndex={0} role="region" aria-label="GitHub contribution calendar, scroll for more weeks">
-          <div className="github-activity-calendar" style={{ '--weeks': weeks.length }} role="img" aria-label={`${total} contributions over the last twelve months, longest streak ${longest} days`}>
-            <div className="github-activity-labels text-[10px] text-fg-subtle" aria-hidden="true"><span /><span /><span>Mon</span><span /><span>Wed</span><span /><span>Fri</span><span /></div>
-            {weeks.map((week, i) => (
-              <div className="github-activity-week" key={week.find(Boolean).date} aria-hidden="true">
-                <span className="github-activity-month text-[10px] text-fg-subtle">{months[i]}</span>
-                {week.map((day, row) => day ? (
-                  <span className={`github-activity-day level-${day.level}`} key={day.date} title={`${day.count} ${day.count === 1 ? 'contribution' : 'contributions'} on ${dateFormat.format(asDate(day.date))}`} />
-                ) : <span key={`empty-${row}`} />)}
-              </div>
+          <svg
+            className="github-activity-calendar"
+            viewBox={`0 0 ${viewWidth} ${viewHeight}`}
+            role="img"
+            aria-label={`${total} contributions over the last twelve months, longest streak ${longest} days`}
+          >
+            {[['Mon', 1], ['Wed', 3], ['Fri', 5]].map(([label, row]) => (
+              <text key={label} className="github-activity-axis" x="0" y={grid.top + row * grid.step + grid.cell / 2} dominantBaseline="central">{label}</text>
             ))}
-          </div>
+            {weeks.map((week, i) => {
+              const x = grid.left + i * grid.step;
+              return (
+                <g key={week.find(Boolean).date}>
+                  {months[i] && <text className="github-activity-axis" x={x} y="13">{months[i]}</text>}
+                  {week.map((day, row) => day && (
+                    <rect
+                      key={day.date}
+                      className={`github-activity-day level-${day.level}`}
+                      x={x}
+                      y={grid.top + row * grid.step}
+                      width={grid.cell}
+                      height={grid.cell}
+                      rx="3"
+                    >
+                      <title>{`${day.count} ${day.count === 1 ? 'contribution' : 'contributions'} on ${dateFormat.format(asDate(day.date))}`}</title>
+                    </rect>
+                  ))}
+                </g>
+              );
+            })}
+          </svg>
         </div>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[10px] text-fg-subtle">
           <span>{source === 'live' ? 'Public GitHub activity' : `Snapshot · ${dateFormat.format(asDate(days.at(-1).date))}`}</span>

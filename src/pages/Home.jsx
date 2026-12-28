@@ -238,7 +238,7 @@ export default function Home() {
         </div>
       </Section>
       {/* Public GitHub activity */}
-      <Section index="05" title="GitHub activity">
+      <Section index="05" title="GitHub activity" className="github-activity-wide">
         <Block><GitHubActivity /></Block>
       </Section>
     </Page>
